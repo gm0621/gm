@@ -307,6 +307,15 @@
       h1 { font-size:48px; }
       .intro { margin-top:12px; line-height:1.65; }
     }
+    .music-cover { position:relative; display:block; width:min(100%,330px); margin:auto; aspect-ratio:1.48; }
+    .music-cover::before {
+      content:""; position:absolute; inset:3% 0 3% auto; height:94%; aspect-ratio:1; border-radius:50%;
+      background:radial-gradient(circle,#fff 3%,#ffad70 3.5% 26%,transparent 26.5%),
+        repeating-radial-gradient(circle,transparent 0 3px,#ffffff16 3px 4px),
+        conic-gradient(#121d2c,#405062,#14202c,#101925,#445462,#121d2c);
+      box-shadow:0 6px 14px #17324d22;
+    }
+    .music-cover img { position:relative; display:block; width:auto; height:100%; border-radius:14px; box-shadow:0 8px 20px #17324d28; }
     .product-card {
       display:grid; grid-template-columns:1.15fr 1fr; gap:32px; align-items:center;
       background:linear-gradient(108deg,#fff 34%,#f0f8ee); padding:32px;
@@ -406,7 +415,7 @@
       </div>
       <div class="hero-aside"><span class="aside-label">分享知識，收藏靈感<br>持續分享，持續累積。</span><div class="stats" aria-label="知識庫統計">
         <div class="stat"><strong>21</strong><span>網頁簡報／課程</span></div>
-        <div class="stat"><strong>2</strong><span>自製產品</span></div>
+        <div class="stat"><strong>3</strong><span>自製產品</span></div>
         <div class="stat"><strong>3</strong><span>草稿與構想</span></div>
       </div>
       </div>
@@ -415,7 +424,7 @@
     <div class="toolbar" role="search">
       <label class="search-label" for="search" aria-hidden="true">⌕</label>
       <input class="search" id="search" type="search" autocomplete="off" placeholder="搜尋簡報、課程、產品或草稿…" aria-label="搜尋簡報、課程、產品或草稿">
-      <span class="result-count" id="resultCount" aria-live="polite">21 份簡報／課程・2 項產品・3 份草稿</span>
+      <span class="result-count" id="resultCount" aria-live="polite">21 份簡報／課程・3 項產品・3 份草稿</span>
       <div class="group-actions" aria-label="群組顯示控制">
         <button class="text-button" id="expandAll" type="button">全部展開</button>
         <button class="text-button" id="collapseAll" type="button">全部收合</button>
@@ -423,7 +432,7 @@
     </div>
 
     <details class="group" id="products" data-group="products" open>
-      <summary class="group-head"><span class="group-no">01</span><h2>自製開發產品</h2><span class="group-meta">2 項產品</span></summary>
+      <summary class="group-head"><span class="group-no">01</span><h2>自製開發產品</h2><span class="group-meta">3 項產品</span></summary>
       <div class="cards">
         <article class="presentation wide product-card" id="gimmygo" data-status="product" data-search="自製開發產品 GimmyGo Gimmy Go 吉米果 小學 國小 小一 小二 小三 小四 小五 小六 國一先修 兒童 遊戲 互動學習 英語 English Math AI 發音評分 紅氣球的約定 我和小澄的六個夏天">
           <div>
@@ -458,6 +467,17 @@
               <strong>大戰殭屍 <span aria-hidden="true">↗</span></strong>
             </a>
           </div>
+        </article>
+        <article class="presentation wide product-card" id="gimmy-music" data-status="product" data-search="自製開發產品 Gimmy Music GimmyMusic 吉米樂 音樂播放器 聽歌 手機 APP PWA 收藏 歌單 同步 下載 離線播放 背景播放">
+          <div>
+            <div class="card-tags"><span class="tag">音樂播放器</span><span class="tag">離線聆聽</span></div>
+            <h3>Gimmy Music 吉米樂</h3>
+            <p class="description">打開就能聽，免登入。把喜歡的歌存到手機，沒網路也能播放。下次同步時，只下載新歌和更新過的歌曲。</p>
+            <div class="actions"><a class="button primary" href="https://gm0621.github.io/gimmy-music/" target="_blank" rel="noopener">開啟吉米樂 ↗</a></div>
+          </div>
+          <a class="music-cover" href="https://gm0621.github.io/gimmy-music/" target="_blank" rel="noopener" aria-label="開啟 Gimmy Music 吉米樂">
+            <img src="https://gm0621.github.io/gimmy-music/icon-512.png" width="512" height="512" alt="" loading="lazy">
+          </a>
         </article>
       </div>
     </details>
