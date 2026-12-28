@@ -2,7 +2,7 @@
 
 分享簡報、課程與自製開發產品的入口網站。
 
-- [自製開發產品](https://gm0621.github.io/presentation-hub/#products) · [GimmyGo 吉米果](https://gm0621.github.io/gimmygo/?v=15)
+- [自製開發產品](https://gm0621.github.io/gm/#products) · [GimmyGo 吉米果](https://gm0621.github.io/gimmygo/?v=15) · 三國萌將系列 · [Gimmy Music 吉米樂](https://gm0621.github.io/gimmy-music/) · [心嶼 Heart Cay](https://gm0621.github.io/heart-cay/)
 - TM 演講會
 - 東海大學課程與講座
 - NP（N-Cloud 教育訓練／NPSC、NPEC 考照、ISMS 公司宣導、Coffee Time Share）
@@ -13,7 +13,7 @@
 
 ## 線上網站
 
-https://gm0621.github.io/presentation-hub/
+https://gm0621.github.io/gm/
 
 ## 維護方式
 
