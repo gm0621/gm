@@ -135,7 +135,8 @@
     .brand-mark { background:var(--ink); color:#fff; border:0; width:35px; height:35px; border-radius:11px; }
     .top-nav { gap:8px; font-size:13px; }
     .top-nav a { padding:9px 17px; border-radius:30px; }
-    .top-nav a:hover,.top-nav a[aria-current] { background:var(--group-tint); color:var(--group-color); }
+    .top-nav a:hover { background:var(--group-tint); color:var(--group-color); }
+    .top-nav a[aria-current] { background:var(--group-color); color:white; }
     main { padding-top:62px; }
     .hero { position:relative; grid-template-columns:1.4fr .6fr; gap:40px; margin-bottom:38px; align-items:center; }
     .eyebrow { font-size:11px; font-weight:650; letter-spacing:.2em; margin-bottom:19px; }
@@ -437,8 +438,9 @@
       .back-to-top { right: max(16px, env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); min-height: 52px; padding: 14px 18px; }
     }
     @media screen and (max-height:480px) {
-      .masthead { position:relative; }
-      .group { --masthead-height:0px; }
+      .masthead-inner { flex-wrap:nowrap; min-height:0; padding-block:4px; }
+      .brand-text { display:none; }
+      .top-nav { flex:1; width:auto; justify-content:space-between; }
     }
     @media print {
       .back-to-top, .group-head::after { display:none !important; }
@@ -784,9 +786,21 @@
       return value.toLocaleLowerCase('zh-Hant').replace(/\s+/g, ' ').trim();
     }
 
+    let activeGroup = null;
     function syncNavigation() {
       const expanded = groups.filter(group => group.open && !group.hidden);
-      const active = expanded.length === 1 ? expanded[0] : null;
+      let active = expanded[0] || null;
+      if (expanded.length > 1) {
+        // Track section edges, since a sticky summary moves independently of its section.
+        const navBottom = masthead.getBoundingClientRect().bottom;
+        const atEnd = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+        for (const group of expanded) {
+          if (!atEnd && group.getBoundingClientRect().top > navBottom + group.querySelector('summary').offsetHeight) break;
+          active = group;
+        }
+      }
+      if (active === activeGroup) return;
+      activeGroup = active;
       navLinks.forEach(link => {
         if (active && link.hash === '#' + active.id) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
@@ -915,12 +929,20 @@
     navigateToGroup(location.hash);
 
     const backToTop = document.querySelector('#backToTop');
-    function updateBackToTop() {
-      backToTop.hidden = window.scrollY <= 320;
+    let scrollFrame = 0;
+    function queueScrollUpdate() {
+      if (scrollFrame) return;
+      scrollFrame = requestAnimationFrame(() => {
+        scrollFrame = 0;
+        syncNavigation();
+        const nearTop = window.scrollY <= 320;
+        if (backToTop.hidden !== nearTop) backToTop.hidden = nearTop;
+      });
     }
-    window.addEventListener('scroll', updateBackToTop, { passive: true });
-    window.addEventListener('pageshow', updateBackToTop);
-    updateBackToTop();
+    window.addEventListener('scroll', queueScrollUpdate, { passive: true });
+    window.addEventListener('resize', queueScrollUpdate);
+    window.addEventListener('pageshow', queueScrollUpdate);
+    queueScrollUpdate();
     backToTop.addEventListener('click', () => {
       openGroup(search.value ? null : products);
       preSearchGroup = products;
