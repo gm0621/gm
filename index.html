@@ -417,7 +417,166 @@
       .product-card .button { width:100%; }
       .result-count { display:block; font-size:11px; padding-right:0; }
     }
-    /* Reserve only the scroll room needed to keep a collapsed title anchored. */
+    /* Collection views */
+    .view-switch {
+      display:flex; gap:2px; padding:3px; border-radius:11px; background:#eef2ec;
+    }
+    .view-switch button {
+      display:flex; align-items:center; justify-content:center; gap:6px; white-space:nowrap;
+      min-height:34px; padding:6px 11px; border:0; border-radius:8px;
+      background:transparent; color:#50635a; font:inherit; font-size:13px; font-weight:600; cursor:pointer;
+    }
+    .view-switch button:hover { background:#fff; }
+    .view-switch button[aria-pressed="true"] { color:white; background:var(--ink); }
+    .view-switch svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+    .view-switch button:focus-visible, .item-toggle:focus-visible { outline:3px solid #679779; outline-offset:2px; }
+    .view-switch[hidden], .item-toggle, .compact-tags { display:none; }
+    .extra-links { display:contents; }
+    @media(max-width:1000px) {
+      .toolbar { flex-wrap:wrap; }
+      .search { min-width:calc(100% - 56px); }
+      .result-count { flex:1; margin:0; padding-right:0; }
+    }
+    @media(max-width:760px) {
+      .view-switch { width:100%; }
+      .view-switch button { flex:1; min-height:38px; padding-inline:5px; }
+      .result-count { white-space:normal; text-wrap:balance; }
+      .group-actions { flex-grow:0; }
+    }
+
+    /* Compact views share the original links and descriptions. */
+    @media screen {
+      [data-view] .cards { gap:14px; }
+      [data-view] .presentation:not([hidden]) {
+        display:grid; grid-column:auto; min-width:0; min-height:0; gap:0 8px;
+        padding:14px; align-items:center; border-radius:14px; background:white;
+      }
+      [data-view] .product-card > div:first-child,
+      [data-view] .private-guide > div:not(.actions),
+      [data-view] .presentation .actions { display:contents; }
+      [data-view] .presentation h3 {
+        grid-area:title; font-size:17px; line-height:1.42; margin:0;
+        text-wrap:pretty; overflow-wrap:anywhere;
+      }
+      [data-view] .product-card h3 img { width:min(100%,172px); }
+      [data-view] .presentation :is(.card-top, div.card-tags),
+      [data-view] .private-guide .tag {
+        grid-area:meta; display:flex; align-items:center; flex-wrap:wrap; gap:4px 8px;
+        justify-content:flex-start; margin-bottom:5px;
+      }
+      [data-view] .presentation .tag { color:var(--group-color); background:var(--group-tint); min-height:20px; padding:1px 7px; }
+      [data-view] .private-guide .tag { justify-self:start; }
+      [data-view] #heart-cay { background:white; }
+      [data-view] #thu-startup-magic-advanced .date { margin-inline-start:0; }
+      [data-view] #drafts .date { max-width:100%; }
+      [data-view] .presentation:target { outline:2px solid var(--group-color); outline-offset:-2px; }
+      [data-view] .presentation .date { line-height:1.45; text-align:left; }
+      [data-view] .presentation .button, [data-view] .item-toggle {
+        width:auto; min-height:34px; padding:6px 9px; font:inherit; font-size:12px; font-weight:600;
+        line-height:1.4; border-radius:8px; justify-self:start;
+      }
+      [data-view] .presentation .primary { grid-area:action; background:var(--group-color); border-color:var(--group-color); }
+      [data-view] .presentation .primary:hover { filter:brightness(1.15); }
+      [data-view] .item-toggle {
+        grid-area:toggle; display:inline-flex; gap:7px; align-items:center;
+        justify-self:end; color:var(--group-color); border:1px solid var(--line); background:white; cursor:pointer;
+      }
+      [data-view] .item-toggle::after {
+        content:""; width:6px; height:6px; border-right:1.5px solid; border-bottom:1.5px solid;
+        transform:translateY(-2px) rotate(45deg);
+      }
+      [data-view] .item-toggle:hover, [data-view] .item-toggle[aria-expanded="true"] { background:var(--group-tint); }
+      [data-view] .item-toggle[aria-expanded="true"]::after { transform:translateY(2px) rotate(225deg); }
+      [data-view] .presentation :is(.host, .description, .lesson-list, .extra-links) { grid-column:1 / -1; margin:10px 0 0; max-width:none; }
+      [data-view] .presentation .description { font-size:13px; line-height:1.7; }
+      [data-view] .presentation .host + .host { margin-top:3px; }
+      [data-view] .extra-links { display:flex; gap:6px; flex-wrap:wrap; }
+      [data-view] .presentation:not(.show-details) :is(.host, .description, .lesson-list, .extra-links) { display:none; }
+      [data-view] .lesson-list { grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:5px; }
+      [data-view] .lesson-link { padding:8px; min-height:40px; gap:6px; }
+      [data-view] .lesson-name { font-size:12px; }
+      [data-view] .product-subjects { gap:6px; }
+      [data-view] .product-subjects strong { padding:6px 8px; align-items:center; justify-content:center; gap:4px; font-size:12px; }
+
+      [data-view="list"] .cards { display:flex; flex-direction:column; gap:0; border:1px solid var(--line); border-radius:14px; background:white; overflow:clip; }
+      [data-view="list"] .presentation:not([hidden]) {
+        grid-template-columns:minmax(0,1fr) auto auto;
+        grid-template-areas:"meta action toggle" "title action toggle";
+        border:0; border-radius:0; background:transparent; padding:12px 16px; box-shadow:none;
+      }
+      [data-view="list"] .presentation:not([hidden]) ~ .presentation:not([hidden]) { border-top:1px solid var(--line); }
+      [data-view="list"] .presentation:not([hidden]):hover { background:#f8faf7; }
+      [data-view="list"] .presentation :is(.cover, .guide-mark, .music-cover, .cay-cover, .product-subjects img) { display:none; }
+      [data-view="list"] .presentation h3 { font-size:16px; }
+      [data-view="list"] .product-subjects { grid-area:action; }
+      [data-view="list"] .product-subjects a { border-radius:8px; box-shadow:none; }
+      [data-view="list"] #gimmygo .product-subjects { grid-area:auto; grid-column:1/-1; justify-self:start; margin-top:8px; }
+      [data-view="list"] #gimmygo:not(.show-details) .product-subjects { display:none; }
+
+      [data-view="cards"] .cards, [data-view="cards"] #products > .cards {
+        display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));
+      }
+      [data-view="cards"] .cards:has(.show-details:not([hidden])) { align-items:start; }
+      [data-view="cards"] #products > .cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      [data-view="cards"] .presentation:not([hidden]) {
+        grid-template-columns:minmax(0,1fr) auto;
+        grid-template-rows:104px auto 1fr auto;
+        grid-template-areas:"art art" "meta meta" "title title" "action toggle";
+      }
+      [data-view="cards"] .presentation h3 { align-self:start; margin-bottom:13px; }
+      [data-view="cards"] .presentation :is(.cover, .product-subjects, .music-cover, .cay-cover, .guide-mark) {
+        grid-area:art; display:flex; margin:-14px -14px 12px; height:106px; width:auto; aspect-ratio:auto;
+        border-radius:0; box-shadow:none;
+      }
+      [data-view="cards"] .presentation .cover { padding:14px 16px; gap:4px; }
+      [data-view="cards"] .cover strong { font-size:21px; max-width:100%; line-height:1.25; }
+      [data-view="cards"] .cover small { font-size:9px; max-width:100%; }
+      [data-view="cards"] .cover-moving strong { max-width:63%; font-size:18px; }
+      [data-view="cards"] .cover-moving img { width:35%; height:86%; object-fit:contain; top:50%; transform:translateY(-50%); }
+      [data-view="cards"] .topic-art { height:96px; width:128px; right:0; top:2px; opacity:.28; }
+      [data-view="cards"] .wave { top:0; right:10px; transform:scale(.65) rotate(-8deg); transform-origin:top right; }
+      [data-view="cards"] .orbits { right:12px; top:-28px; width:145px; height:145px; }
+      [data-view="cards"] .presentation .product-subjects { gap:2px; }
+      [data-view="cards"] .product-subjects a { position:relative; flex:1; min-width:0; border:0; border-radius:0; }
+      [data-view="cards"] .product-subjects img { height:100%; }
+      [data-view="cards"] .product-subjects strong { position:absolute; inset:auto 0 0; background:linear-gradient(transparent,#10251ee6); color:white; padding:22px 2px 7px; }
+      [data-view="cards"] .music-cover { background:#ffedd5; justify-content:center; align-items:center; }
+      [data-view="cards"] .music-cover img { height:76px; margin-right:40px; }
+      [data-view="cards"] .music-cover::before { height:72px; inset:17px auto auto calc(50% - 12px); }
+      [data-view="cards"] .cay-cover img { object-fit:cover; }
+      [data-view="cards"] .private-guide .guide-mark { width:calc(100% + 28px); max-height:130px; color:var(--group-color); background:var(--group-tint); padding:25px; }
+    }
+    @media screen and (min-width:1150px) {
+      [data-view="cards"] #products > .cards { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    }
+    @media screen and (max-width:630px) {
+      [data-view="cards"] #products > .cards { grid-template-columns:minmax(0,1fr); }
+    }
+    /* A lone result gets a thumbnail beside the text instead of a full-width banner. */
+    @media screen and (min-width:741px) {
+      [data-view="cards"] .cards:not(:has(.presentation:not([hidden]) ~ .presentation:not([hidden]))) .presentation:not([hidden]) {
+        grid-column:1 / -1;
+        grid-template-columns:clamp(222px,24vw,290px) minmax(0,1fr) auto;
+        grid-template-rows:auto 1fr auto;
+        grid-template-areas:"art meta meta" "art title title" "art action toggle";
+      }
+      [data-view="cards"] .cards:not(:has(.presentation:not([hidden]) ~ .presentation:not([hidden]))) :is(.cover, .product-subjects, .music-cover, .cay-cover, .guide-mark) {
+        align-self:stretch; height:auto; min-height:130px; width:auto; margin:-14px 8px -14px -14px;
+      }
+      [data-view="cards"] .cay-cover { position:relative; }
+      [data-view="cards"] .cay-cover img { position:absolute; inset:0; height:100%; }
+      [data-view="cards"] .music-cover::before { top:calc(50% - 36px); }
+    }
+    @media screen and (max-width:740px) {
+      [data-view="list"] .presentation:not([hidden]) {
+        grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"meta meta" "title title" "action toggle";
+        padding:12px;
+      }
+      [data-view="list"] .presentation h3 { margin-bottom:10px; }
+      [data-view="list"] #sanguo { grid-template-areas:"meta toggle" "title toggle" "action action"; }
+      [data-view] .presentation .button, [data-view] .item-toggle { min-height:38px; }
+    }
+    /* Reserve enough scroll room for short sections near the end of the page. */
     body::after { content: ""; display: block; height: var(--category-scroll-space, 0px); overflow-anchor: none; }
     @media print { body::after { display: none; } }
     .back-to-top {
@@ -441,6 +600,10 @@
       .masthead-inner { flex-wrap:nowrap; min-height:0; padding-block:4px; }
       .brand-text { display:none; }
       .top-nav { flex:1; width:auto; justify-content:space-between; }
+    }
+    @media screen {
+      main[data-view] ~ .back-to-top { width:44px; min-height:44px; padding:0; right:max(10px, env(safe-area-inset-right)); }
+      main[data-view] ~ .back-to-top span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
     }
     @media print {
       .back-to-top, .group-head::after { display:none !important; }
@@ -482,6 +645,11 @@
         <button class="text-button" id="expandAll" type="button">全部展開</button>
         <button class="text-button" id="collapseAll" type="button">全部收合</button>
       </div>
+      <div class="view-switch" role="group" aria-label="顯示方式" hidden>
+        <button type="button" data-mode="list"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4h11M7 10h11M7 16h11M2 4h1M2 10h1M2 16h1"/></svg>清單</button>
+        <button type="button" data-mode="large"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2.5" width="16" height="6" rx="1.5"/><rect x="2" y="11.5" width="16" height="6" rx="1.5"/></svg>大列表</button>
+        <button type="button" data-mode="cards"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg>小卡片</button>
+      </div>
     </div>
 
     <details class="group" id="products" data-group="products" open>
@@ -507,6 +675,7 @@
         </article>
         <article class="presentation wide product-card" id="sanguo" data-status="product" data-search="三國萌將系列 自製開發產品 英雄演義 桃園同心 三國萌將守城 大戰殭屍 僵屍 屍潮來襲">
           <div>
+            <div class="card-tags compact-tags"><span class="tag">2 款遊戲</span></div>
             <h3>三國萌將系列</h3>
             <p class="description">從桃園結義走進三國故事，或派萌將守城，擋住一波波殭屍。</p>
           </div>
@@ -786,6 +955,63 @@
       return value.toLocaleLowerCase('zh-Hant').replace(/\s+/g, ' ').trim();
     }
 
+    // Index the original content, excluding controls added for compact views.
+    const searchText = new Map(presentations.map(card => [card, normalize(card.dataset.search + ' ' + card.textContent)]));
+    const viewSwitch = document.querySelector('.view-switch');
+    const viewButtons = [...viewSwitch.querySelectorAll('button')];
+    const viewKey = 'gm.collection.view';
+
+    function prepareCompactItem(card) {
+      const secondary = card.querySelectorAll('.actions .button:not(.primary)');
+      if (secondary.length) {
+        const extra = document.createElement('div');
+        extra.className = 'extra-links';
+        secondary[0].before(extra);
+        extra.append(...secondary);
+      }
+      if (!card.querySelector('.description, .lesson-list, .extra-links, .host')) return;
+
+      const heading = card.querySelector('h3');
+      const name = heading.textContent.trim() || heading.querySelector('img')?.alt || '項目';
+      const lessons = card.querySelectorAll('.lesson-link').length;
+      const label = lessons ? (card.querySelector('.primary') ? '各週課程' : '簡報版本') + ' (' + lessons + ')' : '詳情';
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'item-toggle';
+      function setDetails(open) {
+        card.classList.toggle('show-details', open);
+        toggle.textContent = open ? '收合' : label;
+        toggle.setAttribute('aria-label', toggle.textContent + ' · ' + name);
+        toggle.setAttribute('aria-expanded', String(open));
+      }
+      setDetails(false);
+      toggle.addEventListener('click', () => {
+        setDetails(!card.classList.contains('show-details'));
+        queueScrollUpdate();
+      });
+      heading.after(toggle);
+    }
+
+    function setView(mode) {
+      const main = document.querySelector('main');
+      if (mode === 'large') main.removeAttribute('data-view');
+      else main.dataset.view = mode;
+      viewButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
+    }
+
+    presentations.forEach(prepareCompactItem);
+    let savedView;
+    try { savedView = localStorage.getItem(viewKey); } catch { /* Storage may be disabled. */ }
+    setView(viewButtons.some(button => button.dataset.mode === savedView) ? savedView : 'cards');
+    viewSwitch.hidden = false;
+    viewButtons.forEach(button => button.addEventListener('click', () => {
+      const mode = button.dataset.mode;
+      setView(mode);
+      try { localStorage.setItem(viewKey, mode); } catch { /* Keep the selection for this page. */ }
+      document.documentElement.style.removeProperty('--category-scroll-space');
+      queueScrollUpdate();
+    }));
+
     function expandedGroups() {
       return groups.filter(group => group.open && !group.hidden);
     }
@@ -820,8 +1046,13 @@
           pendingCategoryScroll = 0;
           if (group.hidden) return;
           // Use the section's natural position even when its summary is pinned.
-          const top = window.scrollY + group.getBoundingClientRect().top - parseFloat(getComputedStyle(group).scrollMarginTop);
-          const extraSpace = Math.max(0, Math.ceil(top + window.innerHeight - document.documentElement.scrollHeight));
+          const sectionTop = element => window.scrollY + element.getBoundingClientRect().top - parseFloat(getComputedStyle(element).scrollMarginTop);
+          const top = sectionTop(group);
+          // Several compact categories may fit in the final viewport. Keep the
+          // last one reachable without marking it current at the preceding stop.
+          const last = expandedGroups().at(-1);
+          const end = last ? Math.max(top, sectionTop(last)) : top;
+          const extraSpace = Math.max(0, Math.ceil(end + window.innerHeight - document.documentElement.scrollHeight));
           document.documentElement.style.setProperty('--category-scroll-space', `${extraSpace}px`);
           window.scrollTo({
             top: Math.max(0, top),
@@ -871,7 +1102,7 @@
       let visibleProducts = 0;
       let visibleDrafts = 0;
       presentations.forEach(card => {
-        const matches = !query || normalize(card.dataset.search + ' ' + card.textContent).includes(query);
+        const matches = !query || searchText.get(card).includes(query);
         card.hidden = !matches;
         if (matches) {
           if (card.dataset.status === 'draft') visibleDrafts += 1;
