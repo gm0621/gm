@@ -786,9 +786,13 @@
       return value.toLocaleLowerCase('zh-Hant').replace(/\s+/g, ' ').trim();
     }
 
+    function expandedGroups() {
+      return groups.filter(group => group.open && !group.hidden);
+    }
+
     let activeGroup = null;
     function syncNavigation() {
-      const expanded = groups.filter(group => group.open && !group.hidden);
+      const expanded = expandedGroups();
       let active = expanded[0] || null;
       if (expanded.length > 1) {
         // Track section edges, since a sticky summary moves independently of its section.
@@ -827,13 +831,14 @@
       });
     }
 
-    function openGroup(selected, { scroll = false, scrollTarget = selected } = {}) {
+    function openGroup(selected, { scroll = false, scrollTarget = selected, keepOthersOpen = false } = {}) {
       cancelAnimationFrame(pendingCategoryScroll);
       pendingCategoryScroll = 0;
       document.documentElement.style.removeProperty('--category-scroll-space');
-      // Close first so both native and older browsers allow only one open group.
-      groups.forEach(group => { if (group !== selected) group.open = false; });
-      if (selected && !selected.hidden) selected.open = true;
+      if (!keepOthersOpen) {
+        groups.forEach(group => { if (group !== selected) group.open = false; });
+      }
+      if (selected && !selected.hidden && !selected.open) selected.open = true;
       syncNavigation();
       if (scroll && scrollTarget && !scrollTarget.hidden) scrollToGroupTitle(scrollTarget);
     }
@@ -858,7 +863,7 @@
     let searching = false;
     let preSearchGroup = null;
 
-    function updateResults() {
+    function updateResults({ restoreGroup = true } = {}) {
       const query = normalize(search.value);
       const current = groups.find(group => group.open) || null;
       if (query && !searching) preSearchGroup = current;
@@ -883,7 +888,7 @@
       if (query) {
         openGroup(current && !current.hidden ? current : groups.find(group => !group.hidden));
       } else if (searching) {
-        openGroup(preSearchGroup);
+        if (restoreGroup) openGroup(preSearchGroup);
         preSearchGroup = null;
       }
       searching = Boolean(query);
@@ -891,7 +896,7 @@
       emptyState.classList.toggle('visible', visibleDecks + visibleProducts + visibleDrafts === 0);
     }
 
-    search.addEventListener('input', updateResults);
+    search.addEventListener('input', () => updateResults());
     document.querySelector('#expandAll').addEventListener('click', () => {
       cancelAnimationFrame(pendingCategoryScroll);
       pendingCategoryScroll = 0;
@@ -905,8 +910,10 @@
     });
 
     function navigateToGroup(hash) {
+      // In an expanded list the menu acts as a table of contents.
+      const keepOthersOpen = expandedGroups().length > 1;
       if (!hash || hash === '#top') {
-        if (!search.value) openGroup(products);
+        if (!search.value && !keepOthersOpen) openGroup(products);
         return;
       }
       let id;
@@ -914,8 +921,12 @@
       const target = document.getElementById(id);
       const group = target?.matches('.group') ? target : target?.closest('.group');
       if (!group) return;
-      if (search.value) { search.value = ''; updateResults(); }
-      openGroup(group, { scroll: true, scrollTarget: target.matches('.presentation') ? target : group });
+      const scrollTarget = target.matches('.presentation') ? target : group;
+      if (search.value && (!keepOthersOpen || group.hidden || scrollTarget.hidden)) {
+        search.value = '';
+        updateResults({ restoreGroup: false });
+      }
+      openGroup(group, { scroll: true, scrollTarget, keepOthersOpen });
     }
 
     navLinks.forEach(link => {
