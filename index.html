@@ -364,8 +364,9 @@
     }
     .music-cover img { position:relative; display:block; width:auto; height:100%; border-radius:14px; box-shadow:0 8px 20px #17324d28; }
     .product-card#heart-cay { background:linear-gradient(110deg,#fff 32%,#fff4e7 63%,#f3e6ed); }
-    .cay-cover { display:block; width:min(100%,410px); margin:auto; overflow:hidden; border-radius:18px; box-shadow:0 8px 20px #51253924; }
-    .cay-cover img { display:block; width:100%; height:auto; }
+    .product-card#gimmy-books { background:linear-gradient(110deg,#fff 32%,#f1f4fc 63%,#e5ecfc); }
+    .product-cover { display:block; width:min(100%,410px); margin:auto; overflow:hidden; border-radius:18px; box-shadow:0 8px 20px #51253924; }
+    .product-cover img { display:block; width:100%; height:auto; }
     .product-card {
       display:grid; grid-template-columns:1.15fr 1fr; gap:32px; align-items:center;
       background:linear-gradient(108deg,#fff 34%,#f0f8ee); padding:32px;
@@ -466,7 +467,7 @@
       }
       [data-view] .presentation .tag { color:var(--group-color); background:var(--group-tint); min-height:20px; padding:1px 7px; }
       [data-view] .private-guide .tag { justify-self:start; }
-      [data-view] #heart-cay { background:white; }
+      [data-view] #heart-cay, [data-view] #gimmy-books { background:white; }
       [data-view] #thu-startup-magic-advanced .date { margin-inline-start:0; }
       [data-view] #drafts .date { max-width:100%; }
       [data-view] .presentation:target { outline:2px solid var(--group-color); outline-offset:-2px; }
@@ -506,7 +507,7 @@
       }
       [data-view="list"] .presentation:not([hidden]) ~ .presentation:not([hidden]) { border-top:1px solid var(--line); }
       [data-view="list"] .presentation:not([hidden]):hover { background:#f8faf7; }
-      [data-view="list"] .presentation :is(.cover, .guide-mark, .music-cover, .cay-cover, .product-subjects img) { display:none; }
+      [data-view="list"] .presentation :is(.cover, .guide-mark, .music-cover, .product-cover, .product-subjects img) { display:none; }
       [data-view="list"] .presentation h3 { font-size:16px; }
       [data-view="list"] .product-subjects { grid-area:action; }
       [data-view="list"] .product-subjects a { border-radius:8px; box-shadow:none; }
@@ -524,7 +525,7 @@
         grid-template-areas:"art art" "meta meta" "title title" "action toggle";
       }
       [data-view="cards"] .presentation h3 { align-self:start; margin-bottom:13px; }
-      [data-view="cards"] .presentation :is(.cover, .product-subjects, .music-cover, .cay-cover, .guide-mark) {
+      [data-view="cards"] .presentation :is(.cover, .product-subjects, .music-cover, .product-cover, .guide-mark) {
         grid-area:art; display:flex; margin:-14px -14px 12px; height:106px; width:auto; aspect-ratio:auto;
         border-radius:0; box-shadow:none;
       }
@@ -543,11 +544,13 @@
       [data-view="cards"] .music-cover { background:#ffedd5; justify-content:center; align-items:center; }
       [data-view="cards"] .music-cover img { height:76px; margin-right:40px; }
       [data-view="cards"] .music-cover::before { height:72px; inset:17px auto auto calc(50% - 12px); }
-      [data-view="cards"] .cay-cover img { object-fit:cover; }
+      [data-view="cards"] .product-cover img { object-fit:cover; }
       [data-view="cards"] .private-guide .guide-mark { width:calc(100% + 28px); max-height:130px; color:var(--group-color); background:var(--group-tint); padding:25px; }
     }
     @media screen and (min-width:1150px) {
       [data-view="cards"] #products > .cards { grid-template-columns:repeat(4,minmax(0,1fr)); }
+      [data-view="cards"] #products > .cards:has(> .product-card:nth-child(5 of :not([hidden]))) { grid-template-columns:repeat(5,minmax(0,1fr)); }
+      [data-view="cards"] #products .button, [data-view="cards"] #products .item-toggle { padding-inline:6px; white-space:nowrap; }
     }
     @media screen and (max-width:630px) {
       [data-view="cards"] #products > .cards { grid-template-columns:minmax(0,1fr); }
@@ -560,11 +563,11 @@
         grid-template-rows:auto 1fr auto;
         grid-template-areas:"art meta meta" "art title title" "art action toggle";
       }
-      [data-view="cards"] .cards:not(:has(.presentation:not([hidden]) ~ .presentation:not([hidden]))) :is(.cover, .product-subjects, .music-cover, .cay-cover, .guide-mark) {
+      [data-view="cards"] .cards:not(:has(.presentation:not([hidden]) ~ .presentation:not([hidden]))) :is(.cover, .product-subjects, .music-cover, .product-cover, .guide-mark) {
         align-self:stretch; height:auto; min-height:130px; width:auto; margin:-14px 8px -14px -14px;
       }
-      [data-view="cards"] .cay-cover { position:relative; }
-      [data-view="cards"] .cay-cover img { position:absolute; inset:0; height:100%; }
+      [data-view="cards"] .product-cover { position:relative; }
+      [data-view="cards"] .product-cover img { position:absolute; inset:0; height:100%; }
       [data-view="cards"] .music-cover::before { top:calc(50% - 36px); }
     }
     @media screen and (max-width:740px) {
@@ -631,7 +634,7 @@
       </div>
       <div class="hero-aside"><span class="aside-label">分享知識，收藏靈感<br>持續分享，持續累積。</span><div class="stats" aria-label="知識庫統計">
         <div class="stat"><strong>23</strong><span>網頁簡報／課程</span></div>
-        <div class="stat"><strong>4</strong><span>自製產品</span></div>
+        <div class="stat"><strong>5</strong><span>自製產品</span></div>
         <div class="stat"><strong>3</strong><span>草稿與構想</span></div>
       </div>
       </div>
@@ -640,7 +643,7 @@
     <div class="toolbar" role="search">
       <label class="search-label" for="search" aria-hidden="true">⌕</label>
       <input class="search" id="search" type="search" autocomplete="off" placeholder="搜尋簡報、課程、產品或草稿…" aria-label="搜尋簡報、課程、產品或草稿">
-      <span class="result-count" id="resultCount" aria-live="polite">23 份簡報／課程・4 項產品・3 份草稿</span>
+      <span class="result-count" id="resultCount" aria-live="polite">23 份簡報／課程・5 項產品・3 份草稿</span>
       <div class="group-actions" aria-label="群組顯示控制">
         <button class="text-button" id="expandAll" type="button">全部展開</button>
         <button class="text-button" id="collapseAll" type="button">全部收合</button>
@@ -653,7 +656,7 @@
     </div>
 
     <details class="group" id="products" data-group="products" open>
-      <summary class="group-head"><span class="group-no">01</span><h2>自製開發產品</h2><span class="group-meta">4 項產品</span></summary>
+      <summary class="group-head"><span class="group-no">01</span><h2>自製開發產品</h2><span class="group-meta">5 項產品</span></summary>
       <div class="cards">
         <article class="presentation wide product-card" id="gimmygo" data-status="product" data-search="自製開發產品 GimmyGo Gimmy Go 吉米果 小學 國小 小一 小二 小三 小四 小五 小六 國一先修 兒童 遊戲 互動學習 英語 English Math AI 發音評分 紅氣球的約定 我和小澄的六個夏天">
           <div>
@@ -701,6 +704,17 @@
             <img src="https://gm0621.github.io/gimmy-music/icon-512.png" width="512" height="512" alt="" loading="lazy">
           </a>
         </article>
+        <article class="presentation wide product-card" id="gimmy-books" data-status="product" data-search="自製產品 自製開發產品 Gimmy Books GimmyBooks 吉米書房 拾頁 電子書 閱讀器 書架 書籍清單 書單 EPUB PDF MOBI 畫線 劃線 摘錄 筆記 跨裝置 Google Drive PWA">
+          <div>
+            <div class="card-tags"><span class="tag">電子書閱讀器</span><span class="tag">畫線筆記</span></div>
+            <h3>Gimmy Books 吉米書房</h3>
+            <p class="description">坐上飛鯨、搭上深夜列車，或潛入海底藏書館。免登入就能在自己的裝置上讀 EPUB、PDF 和 MOBI，建立書單、畫線摘錄，隨手記下想法。</p>
+            <div class="actions"><a class="button primary" href="https://gm0621.github.io/leaf-reader-web/" target="_blank" rel="noopener">開啟吉米書房 ↗</a></div>
+          </div>
+          <a class="product-cover" href="https://gm0621.github.io/leaf-reader-web/" target="_blank" rel="noopener" aria-label="開啟 Gimmy Books 吉米書房">
+            <img src="https://gm0621.github.io/leaf-reader-web/whale.webp" width="1774" height="887" alt="飛鯨載著燈火明亮的小木屋，穿過星空下的雲海" loading="lazy">
+          </a>
+        </article>
         <article class="presentation wide product-card" id="heart-cay" data-status="product" data-search="自製開發產品 心嶼 Heart Cay HeartCay heart-cay Île d’Amour 情侶 互動小島 紀念日 漂流瓶 瓶中信 信匣 時光膠囊">
           <div>
             <div class="card-tags"><span class="tag">互動小島</span><span class="tag">雙人信匣</span></div>
@@ -708,7 +722,7 @@
             <p class="description">轉一轉心形小島，從晨曦看到星夜。點小木屋讀信，或把想說的話裝進漂流瓶，約好未來的某一天再拆開。</p>
             <div class="actions"><a class="button primary" href="https://gm0621.github.io/heart-cay/" target="_blank" rel="noopener">前往心嶼 ↗</a></div>
           </div>
-          <a class="cay-cover" href="https://gm0621.github.io/heart-cay/" target="_blank" rel="noopener" aria-label="前往心嶼 Heart Cay">
+          <a class="cay-cover product-cover" href="https://gm0621.github.io/heart-cay/" target="_blank" rel="noopener" aria-label="前往心嶼 Heart Cay">
             <img src="./heart-cay.jpg" width="1120" height="700" alt="夕陽下的心形小島，兩人坐在木棧橋上看海" loading="lazy">
           </a>
         </article>
